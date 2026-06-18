@@ -1,0 +1,67 @@
+﻿server:
+  port: 8082
+
+spring:
+  application:
+    name: agent-forge-tool-bank
+
+  # Redis Configuration
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 2
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+          max-wait: 3000ms
+
+  # DataSource Placeholder - replace with actual DB config
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/agent_forge_bank?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: ${DB_PASSWORD:root}
+
+# MyBatis-Plus
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# SpringDoc / Knife4j
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: bank-tools
+      display-name: Bank MCP Tools
+      paths-to-match: /mcp/tools/**
+
+# Knife4j
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+    swagger-model-name: Bank Tool API
+
+# Logging
+logging:
+  level:
+    com.agentforge.tool.bank: DEBUG
+    org.springframework.web: INFO

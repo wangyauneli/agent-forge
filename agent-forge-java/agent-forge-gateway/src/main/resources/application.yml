@@ -1,0 +1,50 @@
+﻿server:
+  port: 8080
+
+spring:
+  application:
+    name: agent-forge-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: tool-bank-chat
+          uri: lb://agent-forge-tool-bank:8082
+          predicates:
+            - Path=/api/chat/**
+
+        - id: knowledge
+          uri: lb://agent-forge-knowledge:8084
+          predicates:
+            - Path=/api/knowledge/**
+
+        - id: data
+          uri: lb://agent-forge-data:8085
+          predicates:
+            - Path=/api/data/**
+
+        - id: tool-bank-mcp
+          uri: lb://agent-forge-tool-bank:8082
+          predicates:
+            - Path=/mcp/**
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.agentforge.gateway: DEBUG
+    org.springframework.cloud.gateway: DEBUG
